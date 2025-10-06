@@ -23,8 +23,14 @@ struct VisTimeApp: App {
     }()
     
     var body: some Scene {
+        #if os(macOS)
+            Window("VisTime", id: "main") {
+                ContentView().modelContainer(sharedContainer).frame(minWidth: 400, minHeight: 600)
+            }.defaultSize(width: 400, height: 600)
+        #else
         WindowGroup {
             ContentView().modelContainer(sharedContainer)
         }
+        #endif
     }
 }

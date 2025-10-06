@@ -10,7 +10,7 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var events: [Event]
+    @Query(sort: \Event.eventDate) private var events: [Event]
     
     var body: some View {
         NavigationStack {
@@ -22,7 +22,12 @@ struct ContentView: View {
                         EventItemView(event: event)
                     }
                 }
-            }.listStyle(.insetGrouped)
+            }
+            #if os(macOS)
+            .listStyle(.inset)
+            #else
+            .listStyle(.insetGrouped)
+            #endif
             .navigationTitle("VisTime")
             .toolbar{
                 ToolbarItem(placement: .automatic) {
